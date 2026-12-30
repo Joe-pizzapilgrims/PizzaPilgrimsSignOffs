@@ -10,7 +10,19 @@
 @media print{#signOffStatus{display:none}}
 </style>
 <link rel="stylesheet" href="signoff-theme.css">
-<style>.finish-actions button{font-size:1.15rem;min-height:48px;padding:12px 25px}iframe[name=signOffResponse]:not([hidden]){width:100%;height:280px;background:white;border:0}@media print{iframe{display:none!important}}</style></head><body>
+<style>.finish-actions button{font-size:1.15rem;min-height:48px;padding:12px 25px}iframe[name=signOffResponse]:not([hidden]){width:100%;height:280px;background:white;border:0}@media print{iframe{display:none!important}}</style><style>#print-report{display:none}
+@page{size:A4 portrait;margin:13mm}
+@media print{
+  body>.wrap,body>.topbar{display:none!important}
+  #print-report{display:block;color:#172c21;text-align:left;font:10pt/1.26 Arial,sans-serif}
+  #print-report section+section{break-before:page}
+  #print-report h2{font-size:20pt;margin:0 0 2mm}
+  #print-report h3{font-size:11pt;margin:3mm 0 1mm;break-after:avoid}
+  #print-report p{margin:0 0 1mm;max-width:none;line-height:inherit;overflow-wrap:anywhere}
+  #print-report .report-row{border-top:1px solid #c9d4ce;padding:1.6mm 0;break-inside:avoid}
+  #print-report .report-comment{white-space:pre-wrap}
+  #print-report .cert{width:100%;margin:8mm 0;box-shadow:none}
+}</style></head><body><article id="print-report"></article>
 <div class="topbar"><button onclick="prevPage()">Back</button><span id="progress" class="progress"></span><button onclick="nextPage()">Next</button><button class="secondary" onclick="window.print()">Print / Save PDF</button><button class="danger" onclick="resetAll()">Reset</button></div>
 <div class="wrap">
 <section id="front" class="page active"><img class="logo" src="logo.png" alt="Pizza Academy logo"><h1>Sign Off - General Manager</h1><h2>General Manager sign-off day · 2027</h2><p>Work through four practical demonstrations and a Business Mastermind discussion with your assessor. For each demonstration, score the behaviours you observe and add feedback.</p><p>Choose the Q&A prompts that help you assess understanding. Only recorded scores count towards the average.</p><div class="score-guide"><h3>Scoring guide</h3><p>1 · Missed this &nbsp; 2 · Fine tuning &nbsp; 3 · Dough’in good &nbsp; 4 · Smashing it &nbsp; 5 · Golden Slice</p></div><div class="navrow"><button onclick="nextPage()">Start assessment</button></div></section>
@@ -232,21 +244,50 @@ function resetAll(){if(confirm('Clear all saved answers from this browser?')){cl
 loadState();render();clearSignOffStatus();
 </script>
 <script>
-const signOffPrintHeights = new Map();
-window.addEventListener('beforeprint', () => {
-  document.querySelectorAll('textarea').forEach(textarea => {
-    signOffPrintHeights.set(textarea, textarea.style.height);
-    textarea.style.height = 'auto';
-    textarea.style.height = `${textarea.scrollHeight}px`;
-    textarea.style.overflow = 'visible';
-  });
-});
-window.addEventListener('afterprint', () => {
-  document.querySelectorAll('textarea').forEach(textarea => {
-    textarea.style.height = signOffPrintHeights.get(textarea) || '';
-    textarea.style.overflow = '';
-  });
-  signOffPrintHeights.clear();
-});
+function buildPrintReport(){
+  const report=document.getElementById('print-report');
+  report.replaceChildren();
+  function add(parent,tag,text,className){
+    const node=document.createElement(tag);
+    if(className) node.className=className;
+    if(text!==undefined) node.textContent=text;
+    parent.appendChild(node);
+    return node;
+  }
+  const who=[state.traineeName,state.location,state.date].filter(Boolean).join(' · ');
+  for(const sec of SECTIONS){
+    let sheet;
+    for(const group of ['show','qa']){
+      let heading;
+      sec[group].forEach((prompt,i)=>{
+        const score=state[key(sec.id,group,i,'score')];
+        const comment=(state[key(sec.id,group,i,'comment')] || '').trim();
+        if(!score && !comment) return;
+        if(!sheet){
+          sheet=add(report,'section');
+          add(sheet,'h2',sec.title);
+          add(sheet,'p',who);
+          const average=avg(sec);
+          if(average!==null) add(sheet,'p','Section average: '+average.toFixed(2)+' / 5');
+        }
+        if(!heading) heading=add(sheet,'h3',group==='show'?'Show & Tell – '+sec.activity:'Q&A');
+        const row=add(sheet,'div',undefined,'report-row');
+        add(row,'strong',score ? score+' / 5  ' : 'Comment only  ');
+        add(row,'span',prompt);
+        if(comment) add(row,'p',comment,'report-comment');
+      });
+    }
+  }
+  const summary=add(report,'section');
+  add(summary,'h2','General Manager sign-off');
+  add(summary,'p',who);
+  add(summary,'p','Line manager: '+(state.lineManager||'—')+' · Training manager: '+(state.trainingManager||'—'));
+  const average=mean(SECTIONS.flatMap(scores));
+  add(summary,'p','Overall average: '+(average===null?'Not scored':average.toFixed(2)+' / 5'));
+  const certificate=document.querySelector('#final .cert').cloneNode(true);
+  certificate.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
+  summary.appendChild(certificate);
+}
+window.addEventListener('beforeprint',buildPrintReport);
 </script>
 </body></html>

@@ -16,7 +16,7 @@
 <section id="front" class="page active"><img class="logo" src="logo.png" alt="Pizza Academy logo"><h1>Sign Off - General Manager</h1><h2>General Manager sign-off day · 2027</h2><p>Work through four practical demonstrations and a Business Mastermind discussion with your assessor. For each demonstration, score the behaviours you observe and add feedback.</p><p>Choose the Q&A prompts that help you assess understanding. Only recorded scores count towards the average.</p><div class="score-guide"><h3>Scoring guide</h3><p>1 · Missed this &nbsp; 2 · Fine tuning &nbsp; 3 · Dough’in good &nbsp; 4 · Smashing it &nbsp; 5 · Golden Slice</p></div><div class="navrow"><button onclick="nextPage()">Start assessment</button></div></section>
 <section id="summary" class="page"><h2>Summary Page</h2><p>Enter the trainee details before starting the assessment.</p><div class="grid"><label>Trainee name<input data-key="traineeName" type="text" placeholder="Enter name"></label><label>Location<input data-key="location" type="text" placeholder="Enter location"></label><label>Line manager<input data-key="lineManager" type="text" placeholder="Enter line manager"></label><label>Training manager<input data-key="trainingManager" type="text" placeholder="Enter training manager"></label><label>Date<input data-key="date" type="date"></label></div><div class="navrow"><button onclick="prevPage()">Back</button><button onclick="nextPage()">Next: Safety</button></div></section>
 <div id="sections"></div>
-<section id="final" class="page"><h2>Final Scores & Certificate</h2><div id="scoreSummary" class="summarycards"></div><div class="finish-actions navrow"><button id="submitSignOffButton" onclick="submitSignOff()">Submit sign-off</button><button class="secondary" onclick="window.print()">Print / Save PDF</button></div><div id="signOffStatus" role="status" aria-live="polite"></div><iframe hidden name="signOffResponse" title="Google Forms response"></iframe><div class="navrow"><button onclick="saveHTML()">Save editable HTML copy</button><button onclick="prevPage()">Back</button></div><div class="divider"></div><div class="cert"><img src="certificate.jpg" alt="Certificate of graduation"><div id="certName" class="name"></div><div class="role">GENERAL MANAGER</div><div id="certDate" class="date"></div></div></section>
+<section id="final" class="page"><h2>Final Scores & Certificate</h2><div id="scoreSummary" class="summarycards"></div><div class="finish-actions navrow"><button id="submitSignOffButton" onclick="submitSignOff()">Submit sign-off</button><button class="secondary" onclick="window.print()">Print / Save PDF</button></div><div id="signOffStatus" role="status" aria-live="polite"></div><div class="navrow"><button onclick="saveHTML()">Save editable HTML copy</button><button onclick="prevPage()">Back</button></div><div class="divider"></div><div class="cert"><img src="certificate.jpg" alt="Certificate of graduation"><div id="certName" class="name"></div><div class="role">GENERAL MANAGER</div><div id="certDate" class="date"></div></div></section>
 </div><script id="sections-data" type="application/json">[
   {
     "id": "safety",
@@ -165,18 +165,17 @@ function nextPage(){showPage(pageIndex+1)}function prevPage(){showPage(pageIndex
 function download(filename,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/html'}));a.download=filename;a.click();URL.revokeObjectURL(a.href);}
 function saveHTML(){document.getElementById('saved-data').textContent=JSON.stringify(state);const name=(state.traineeName||'GM_Sign_Off').replace(/[^a-z0-9]+/gi,'_');download(name+'_saved.html','<!doctype html>\n'+document.documentElement.outerHTML);}
 
-let signOffConfirmationTimer;
+let submissionRevision=0;
 function clearSignOffStatus(){
-  clearTimeout(signOffConfirmationTimer);
+  submissionRevision++;
   const status=document.getElementById('signOffStatus');
   status.textContent='';
-  document.querySelector('iframe[name="signOffResponse"]').hidden=true;
   status.removeAttribute('data-error');
   const button=document.getElementById('submitSignOffButton');
   button.disabled=false;
   button.textContent='Submit Sign-Off';
 }
-function submitSignOff(){
+async function submitSignOff(){
   const button=document.getElementById('submitSignOffButton');
   if(button.disabled) return;
   const required=[
@@ -209,36 +208,26 @@ function submitSignOff(){
     'entry.1498555336':sectionScores.pilgrims
   });
   const status=document.getElementById('signOffStatus');
-  const form=document.createElement('form');
-  form.method='POST';
-  form.action='https://docs.google.com/forms/d/e/1FAIpQLSewFjYtKFQTmax2nA-_MSaOCI49rjo1QkUXkRUZgEPyv_fLeQ/formResponse';
-  form.target='signOffResponse';
-  form.hidden=true;
-  for(const [name,value] of params){
-    if(value==='') continue;
-    const field=document.createElement('input');
-    field.type='hidden';
-    field.name=name;
-    field.value=value;
-    form.appendChild(field);
+  for(const [name,value] of [...params]){
+    if(value==='') params.delete(name);
   }
-  document.body.appendChild(form);
+  const revision=submissionRevision;
   button.disabled=true;
   button.textContent='Sending…';
   status.removeAttribute('data-error');
   status.textContent='Sending sign-off…';
   try {
-    form.submit();
-    document.querySelector('iframe[name="signOffResponse"]').hidden=false;
-    button.textContent='Submit again';
-    button.disabled=false;
-    status.textContent='Check the Google Forms response below for confirmation before submitting again.';
+    await fetch('https://docs.google.com/forms/d/e/1FAIpQLSewFjYtKFQTmax2nA-_MSaOCI49rjo1QkUXkRUZgEPyv_fLeQ/formResponse',{
+      method:'POST', mode:'no-cors', body:params
+    });
+    if(revision!==submissionRevision) return;
+    button.textContent='Sign-off sent';
+    status.textContent='Sign-off sent. Make sure to save a PDF copy to your laptop.';
   } catch {
+    if(revision!==submissionRevision) return;
     clearSignOffStatus();
     status.setAttribute('data-error','');
-    status.textContent='The sign-off could not be sent. Please try again.';
-  } finally {
-    form.remove();
+    status.textContent='Unable to confirm sending. Check your connection before trying again.';
   }
 }
 function resetAll(){if(confirm('Clear all saved answers from this browser?')){clearSignOffStatus();state={};localStorage.removeItem('gmSignOff2027');render();}}

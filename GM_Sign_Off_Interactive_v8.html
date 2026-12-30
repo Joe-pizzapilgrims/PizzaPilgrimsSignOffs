@@ -10,25 +10,156 @@
 @media print{#signOffStatus{display:none}}
 </style>
 <link rel="stylesheet" href="signoff-theme.css">
-</head><body>
+<style>.finish-actions button{font-size:1.15rem;min-height:48px;padding:12px 25px}.clear-score{margin-top:5px;font-size:.8rem}iframe[name=signOffResponse]:not([hidden]){width:100%;height:280px;background:white;border:0}@media print{iframe,.clear-score{display:none!important}}</style></head><body>
 <div class="topbar"><button onclick="prevPage()">Back</button><span id="progress" class="progress"></span><button onclick="nextPage()">Next</button><button onclick="saveHTML()">Save HTML Copy</button><button class="secondary" onclick="window.print()">Print / Save PDF</button><button class="danger" onclick="resetAll()">Reset</button></div>
 <div class="wrap">
-<section id="front" class="page active"><img class="logo" src="logo.png" alt="Pizza Academy logo"><h1>Sign Off - General Manager</h1><h2>Interactive Promotion Assessment</h2><p>This file is designed to be completed by the trainee and their line manager together. Work through each page using the Next button. Tick each non-scoring Show & Tell task, add the Training Manager confirmation, then score every Q&A line from 1 to 5 and add comments.</p><p>Each subsection has its own average score. The final page calculates the overall section averages and shows the named certificate.</p><div class="score-guide"><h3>Q&A Time - scoring guide</h3><p>1. Missed this &nbsp; 2. Fine tuning needed &nbsp; 3. Dough’in good &nbsp; 4. Smashing it &nbsp; 5. Golden Slice</p></div><div class="navrow"><button onclick="nextPage()">Start assessment</button></div></section>
+<section id="front" class="page active"><img class="logo" src="logo.png" alt="Pizza Academy logo"><h1>Sign Off - General Manager</h1><h2>General Manager sign-off day · 2027</h2><p>Work through four practical demonstrations and a Business Mastermind discussion with your assessor. For each demonstration, score the behaviours you observe and add feedback.</p><p>Choose the Q&A prompts that help you assess understanding. Only recorded scores count towards the average.</p><div class="score-guide"><h3>Scoring guide</h3><p>1 · Missed this &nbsp; 2 · Fine tuning &nbsp; 3 · Dough’in good &nbsp; 4 · Smashing it &nbsp; 5 · Golden Slice</p></div><div class="navrow"><button onclick="nextPage()">Start assessment</button></div></section>
 <section id="summary" class="page"><h2>Summary Page</h2><p>Enter the trainee details before starting the assessment.</p><div class="grid"><label>Trainee name<input data-key="traineeName" type="text" placeholder="Enter name"></label><label>Location<input data-key="location" type="text" placeholder="Enter location"></label><label>Line manager<input data-key="lineManager" type="text" placeholder="Enter line manager"></label><label>Training manager<input data-key="trainingManager" type="text" placeholder="Enter training manager"></label><label>Date<input data-key="date" type="date"></label></div><div class="navrow"><button onclick="prevPage()">Back</button><button onclick="nextPage()">Next: Safety</button></div></section>
 <div id="sections"></div>
-<section id="final" class="page"><h2>Final Scores & Certificate</h2><div id="scoreSummary" class="summarycards"></div><div class="divider"></div><div class="cert"><img src="certificate.jpg" alt="Certificate of graduation"><div id="certName" class="name"></div><div class="role">GENERAL MANAGER</div><div id="certDate" class="date"></div></div><iframe hidden name="signOffResponse" title="Sign-off submission"></iframe><div id="signOffStatus" role="status" aria-live="polite" aria-atomic="true"></div><div class="navrow"><button onclick="prevPage()">Back</button><button type="button" id="submitSignOffButton" onclick="submitSignOff()">Submit Sign-Off</button><button onclick="saveHTML()">Save completed HTML copy</button><button class="secondary" onclick="window.print()">Print / Save PDF</button></div></section>
-</div><script id="sections-data" type="application/json">[{"id": "safety", "title": "All about Safety", "show": ["In-depth food safety audit walk-around completed to a satisfactory standard, with all relevant issues identified and actioned."], "qa": ["Pest Control - Discuss how to prevent and manage. What is the process to follow if you find evidence of mice activity in your pizzeria?", "Deliveries - According to our HACCP plans, what are you looking for to accept a delivery and in what length of time should fresh/frozen deliveries be stored away?", "Labelling - Why is it important to have accurate labelling? What would you look for when checking labels? Under what circumstances are we allowed to change product labels?", "Temperature control and recording - What are the ranges of temps for fridges/freezers? Discuss differences between food safety legislation and PP HACCP standards.", "Safe storage - Discuss how we organise our dry store, fridges and freezers. Why do we organise them this way?", "4 hour rule - What is it? Why do we use it? How long do we keep our records?", "Trail - Talk through the process of cooking and cooling. What temperatures are we aiming for at each stage? Who is ultimately responsible for correct temp records?", "Cleaning - Discuss the importance of keeping a clean and tidy pizzeria in both front and back of house areas. When should these checks happen?", "Food Alert - Post audit, what does the process look like in addressing the action points raised in the audit? How can we ensure they are addressed productively?", "All Gravy - New starters compliance training completed - All other compulsory online learning complete", "COSHH - Talk through safe chemical storage and usage. What would you do if someone accidentally ingested a chemical? PPE?", "Fire Safety - Discuss daily, weekly and yearly fire safety checks and considerations. What is the role and duties of a fire marshal?", "Site Audit - Were any issues found and how were they reported/actioned productively with your team?", "Maintenance - Discuss the different sections of the Pronett portal and how to use it for both the proactive and reactive maintenance of your site"]}, {"id": "guest", "title": "All About the Guest Experience", "subtitle": "The Guest, Service & Quality", "show": ["Trainee demonstrates they are an awesome shift leader, able to run shifts that are both fun and commercially successful."], "qa": ["Brilliant at the basics - Attention to detail checks of all areas before opening - Why do you think this is important? What specifically are you looking for? The guest perspective", "Managing bookings - Demonstrate an understanding of the platform by managing bookings, run sheets and on-shift wait lists. Processing deposits and payments", "Peak shift - Able to confidently run a peak shift and all the things that come with them.", "Dough - Discuss Pizza Pilgrims SPG dough, the love and care it takes to deliver a consistent product and what you can do to support the BOH team", "Pizza Quality - Able to understand and give feedback on pizza quality in general. Troubleshooting different areas of improvement. EG, dough temp, age, oven heat etc. Knowing what a GREAT pizza looks like.", "Resolving complaints - If a pizza came back to the kitchen because it didn’t meet a guests expectations, what would you do as Manager on shift? Discuss different guest recovery strategies", "Pass - Able to lead a pass shift with consistency in pizza quality for both eat in and takeaway guests. Keeping the flow of the food going and ensuring everything comes out of the kitchen to spec", "Allergens - Describe the process from both FOH & BOH perspectives and the importance of making sure team are trained to follow it. What are the 14 allergens?", "Service - How would you describe Pizza Pilgrims style of service. What does the full PP experience look like and how do we ensure our team delivers it every time?", "Bar - Let’s chat about our drinks, where does our wine come from. What beers do we sell, which soft drinks would you recommend?", "Everyone is a Host - What does the role of Host in PP include? What attributes & skills should this person be able to demonstrate?", "SKB’s - Discuss when you would use an SKB and how you can empower your team to use them also to deliver great guest experiences", "FOOD AUDIT - Complete a food/drink audit for your site. Discuss food/drink quality with the person leading your sign off and register the audit online for the Food Team."]}, {"id": "leadership", "title": "All about Leadership", "subtitle": "Leadership & Management", "show": ["Great pre-shift delivered that is informative, educational and engaging."], "qa": ["Culture - Discuss Pizza Pilgrims Culture and behaviours. And how we can continue them and use them with our team to help build the culture that we are so proud of.", "Communication - Is a great communicator, both with team and the wider Pizza Base and Ops team.", "Recruitment - Discuss owning the responsibility of owning recruitment for your restaurant. Thinking of peak sales times with your business, when would you contemplate growing your team and what things need to be considered?", "Honeymoon period - Discuss the process and resources we have in place in Pizza Pilgrims to support our new starters’ Honeymoon period and the benefits of getting right.", "Managing sickness - Understanding and following the correct process for managing sickness & who to inform. Return to work forms & Sona tracking etc.", "Growing your Team - What tools and strategies might you use to help support and growth of the members of your team.", "Checking in with the team - Discuss the importance of holding Team Check-ins with your team, how often you should have them and the process of recording them correctly", "The Talent Map - How can we use it to map and then maximise the skill of our teams and when do we use it?", "Leading by Example - Why is it important to take the role seriously, turn up on time and lead by example and how do you demonstrate this?", "Delegation - How do you delegate jobs to your team in a fair way and ensure there is always follow up and support. What are the positive outcomes of getting this right?", "Resilience - Discuss the importance of being solutions focused and resolving issues - What impact does this behaviour have on your team?", "HR/ER Knowledge - If you had a disciplinary issue in your pizzeria, what resource on All Gravy would use? Who in Pizzabase team would you contact for support. Discuss other HR and disciplinary procedures"]}, {"id": "business", "title": "All about Business", "show": ["Business project presented, showcasing all behaviours and business acumen."], "qa": ["Key performance Indicators - Identify your businesses KPI’s and discuss how you can impact each of them", "Labour - Discuss effective labour cost control methods. How might you use Raffy & Sona to track sales, labour & run-rates and, how you can use this data to build plans to consistently achieve your labour budgets.", "Stock management - Discuss the ways you can impact stock management, the methods and tools you have to develop efficiency and achieve consistent results", "Sales & Revenue Streams - Identify and discuss the different revenue streams within your business - As well as the historical peaks and troughs", "People reporting - discuss the different metrics we have at our disposal to monitor how our people are feeling and performing, when and how do you check this?", "Deliveroo - Discuss the importance of the platform to our business and how you can impact with creative ideas to match the experience of our Eat-in guests.", "Deadlines - Identify and discuss the various deadlines that need to be met in regards to reporting, orders and rotas & cost control within Rotaready", "Reviews & Sentiment - Discuss our KPI for reviews, both quantity and quality. How to ensure we’re meeting the guests standard consistently", "Locally famous - Discuss current promotions of your pizzeria, building relationships with other businesses, and the process for implementing a local marketing initiatives in your area", "P & L - Discuss the costs to our business, the difference between profit & loss and what we can do to impact your bottom line.", "Business reviews - Discuss what you need to prepare in anticipation of a business review. What is discussed and what can you do to get the most out the day", "Management meetings - Discuss how the importance of regular management team meetings and how they can be a tool to positively impact your business.", "Business project - present and discuss your personal project with the people leading your sign off."]}, {"id": "pilgrims", "title": "All about Pizza Pilgrims", "show": ["Awesome food audit conducted, with provenance shared through the lens of a “quick trip to Napoli”."], "qa": ["The Pilgrimage I & II - Share your knowledge of the original Pilgrimage and Pilgrimage 2.0", "The Founders - Discuss who they are and what they do.", "Our Purpose - Share your knowledge of our purpose and the four pillars", "B-Corp - Discuss the actions Pizza Pilgrims has made to meet B-Corp criteria.", "The Products & menu - Share your knowledge on the provenance and stories of our ingredients and supply partners.", "The People - Share your knowledge on our Pizzabase team and what support functions they provide to help you succeed in running your restaurant", "1 hour trip to Napoli - Discuss the brand, feel and vision of Pizza Pilgrims. What we’re trying to express to any guest that walks in the door. How are some ways we do this?", "The Values - Talk through the values and demonstrate how you would use them in day to day management of the pizzeria"]}]</script><script id="saved-data" type="application/json">{}</script>
+<section id="final" class="page"><h2>Final Scores & Certificate</h2><div id="scoreSummary" class="summarycards"></div><div class="finish-actions navrow"><button id="submitSignOffButton" onclick="submitSignOff()">Submit sign-off</button><button class="secondary" onclick="window.print()">Print / Save PDF</button></div><div id="signOffStatus" role="status" aria-live="polite"></div><iframe hidden name="signOffResponse" title="Google Forms response"></iframe><div class="navrow"><button onclick="saveHTML()">Save editable HTML copy</button><button onclick="prevPage()">Back</button></div><div class="divider"></div><div class="cert"><img src="certificate.jpg" alt="Certificate of graduation"><div id="certName" class="name"></div><div class="role">GENERAL MANAGER</div><div id="certDate" class="date"></div></div></section>
+</div><script id="sections-data" type="application/json">[
+  {
+    "id": "safety",
+    "title": "All About Safety",
+    "activity": "Audit Walk Around",
+    "brief": "Lead a health, food and fire safety audit from the front door. Include your Trail checks. Explain what an EHO or Food Alert auditor would look for and how you would prevent problems.",
+    "show": [
+      "ADAPTS & DELIVERS – Able to calmly lead a Food Alert audit walk around with composure & certainty, discussing health, fire & food safety processes.",
+      "COMMUNICATES OPENLY – Confidently addresses any issues with the team, communicates the costs of getting it wrong & enforces future prevention.",
+      "TAKES OWNERSHIP – Demonstrates understanding of post-audit follow up process, ability to effectively plan, delegate, enact & schedule any action points."
+    ],
+    "qa": [
+      "ACCOUNTABILITY – What’re the repercussions of failing to follow process, who is held accountable?",
+      "COMPLIANCE – Where can we find our compliance training & how can we check it’s been completed?",
+      "TRAIL – How can we check trail has been completed & what happens if we find false records?",
+      "TEMPERATURES – How do we check fridge/freezer temperatures & what do we do if they’re too high?",
+      "PEST CONTROL – What things can we do to prevent pests & what happens if we find evidence of mice?",
+      "FIRE SAFETY – What are the daily, weekly & yearly fire safety checks we have in place?",
+      "COSHH – What does safe chemical storage and usage look like & what if someone ingested a chemical?",
+      "STORAGE – How do we organise our fridges, freezers & dry store for safe storage? What is FIFO?",
+      "ALLERGENS – What’s our allergen procedure? What’re the differences between allergies & intolerances?",
+      "MAINTENANCE – Discuss sections on Pronett. How do we use it for proactive & reactive maintenance?"
+    ]
+  },
+  {
+    "id": "pilgrims",
+    "title": "All About Pizza Pilgrims",
+    "activity": "Brand Ambassador",
+    "brief": "Retell the original Pilgrimage. Explain our purpose, values, pillars and Quick Trip to Napoli experience, and what they mean for our team, guests, business and world.",
+    "show": [
+      "PRIDE & PASSION – Able to retell our story with knowledge, pride & passion to provide context behind our products, brand & service.",
+      "EVERYDAY BETTER – Demonstrates using the purpose & values to structure behavioural chats & contextualise feedback, aligning team & culture.",
+      "CARES FOR PEOPLE – Demonstrates a clear care for great guest experience & understands how our ‘Quick trip to Napoli’ style can help to achieve it."
+    ],
+    "qa": [
+      "OUR PURPOSE – What is our purpose and in what ways do we try to achieve it?",
+      "OUR VALUES – What are our four values, which is your favourite and why?",
+      "OUR PILLARS – What are our four pillars, how do they help us achieve our purpose?",
+      "OUR FOUNDERS – Who are our founders and what do they do within the business?",
+      "OUR PEOPLE – Who are our PizzaBase team and how may they support us on a daily basis?",
+      "OUR PRODUCTS – What knowledge or stories can you share about our ingredients & suppliers?",
+      "QUICK TRIP TO NAPOLI – What’s the idea behind this and what things do we do to achieve it?",
+      "B-CORP – What is B-corp and what things do we do to maintain our status?",
+      "DIP TO DONATE – What is Dip to Donate and how does it help us contribute to a Happier World?"
+    ]
+  },
+  {
+    "id": "leadership",
+    "title": "Leadership & Management",
+    "activity": "Mega Pre-Shift",
+    "brief": "Plan and deliver an engaging Mega Pre-Shift for a busy service. Cover being fit for business, peak shift performance, sales and productivity, and the post-shift debrief.",
+    "show": [
+      "COMMUNICATES OPENLY – Builds & delivers a mega pre-shift that shares data, sets targets, provides clarity & creates the confidence, to be fit for business at peak trade.",
+      "EVERYDAY BETTER – Builds & delivers a mega pre-shift that inspires & motivates teams to drive standards, break records & enhance peak shift performance.",
+      "PRIDE & PASSION – Builds & delivers a mega pre-shift that instills teams with knowledge & passion to amplify the guest experience, sales hustle & overall productivity."
+    ],
+    "qa": [
+      "LEADING BY EXAMPLE – Why is it important to lead by example & in what ways do we do this?",
+      "RECRUITMENT – When and why would you recruit and what does this process look like?",
+      "HONEYMOON PERIOD – What is the honeymoon period and how do we support our new starters?",
+      "DEVELOPING OTHERS – What tools do we have to support the development of our teams?",
+      "DELEGATION – How & why do we delegate to our teams, what’re the perks of getting it right?",
+      "CHECKING IN – What’s the importance of hosting team check-ins, how often do they happen?",
+      "HR / ER – What resources do we have to support any issues & who from Pizzabase could help?",
+      "SICKNESS – What is the process for managing sickness, recording & return to work?",
+      "RESILIENCE – What does it mean to be solutions focused & how does this impact the team?"
+    ]
+  },
+  {
+    "id": "guest",
+    "title": "The Guest, Service & Quality",
+    "activity": "Food Quality Audit",
+    "brief": "Complete a Food Quality Audit from start to finish. Show what good looks like, explain how the audit improves standards, and share your knowledge of our pizzas, ingredients and suppliers.",
+    "show": [
+      "PRIDE & PASSION – Cares for the quality of our product, protects important standards & knows what good looks like & how to maintain it.",
+      "COMMUNICATES OPENLY – Able to clearly deliver constructive feedback or deserved appraisal to the team in order to promote a culture of excellence.",
+      "EVERYDAY BETTER – Understands the purpose of the Food Quality audit, how it’s used to uphold standards & how often it should be carried out."
+    ],
+    "qa": [
+      "DOUGH – What is SPG dough and what is the process from start to finish?",
+      "SERVICE – How would you describe our style of service, what does a full experience look like?",
+      "EVERYONE IS A HOST – What does this mean & what are the attributes that make a great host?",
+      "COMPLAINTS – If a pizza didn’t meet guest expectations, how would you deal with this?",
+      "SKB’S – What ways would you use them & how can they contribute to the guest experience?",
+      "BOOKINGS – How does the system impact our operation & contribute to the guest experience?",
+      "PEAK PLANNING – How could we prepare ahead of a peak shift to ensure the pizzeria is fit for business?",
+      "PEAK EXECUTION – What’re the challenges of peak shifts & how can we maintain performance?",
+      "BRILLIANT AT THE BASICS – How does attention to detail positively impact the guest experience?",
+      "FOOD – What knowledge or stories can you share about our pizzas, products & suppliers?"
+    ]
+  },
+  {
+    "id": "business",
+    "title": "All About Business",
+    "activity": "Business Mastermind",
+    "brief": "Discuss the KPIs, tools and techniques you use to improve commercial performance and find opportunities for growth outside the pizzeria.",
+    "show": [],
+    "qa": [
+      "KPI’S – What are the various KPI’s we track and in what ways can we impact them?",
+      "LABOUR – How can we effectively control costs & what tools do we have to support our methods?",
+      "STOCK – In what ways can we impact stock & what tools do we have to achieve consistent results?",
+      "SALES & REVENUE STREAMS – What are the different revenue streams within our business?",
+      "REVIEWS – What are our targets for quality & quantity, what can we do to impact the results?",
+      "DELIVERY – Discuss it’s importance, what are the delivery specific KPI’s & how can we impact them?",
+      "DEADLINES – List the various deadlines we have in place (reporting, stock, orders, rotas, compliance).",
+      "MEETINGS – What weekly meetings do we have & how can they help us track, plan & impact KPI’s?",
+      "LOCALLY FAMOUS – In what ways can we look outside the business to grow our sales or presence?",
+      "BUSINESS REVIEW – What’s it’s purpose, how would you prepare & how could you ensure it’s impact on the business?",
+      "PEOPLE REPORTING – What tools do we have to monitor how our people are feeling & performing, how often do we check?",
+      "P&L – Discuss costs to the business, the difference between profit & loss, & how we could impact our bottom line?"
+    ]
+  }
+]</script><script id="saved-data" type="application/json">{}</script>
 <script>
 const SECTIONS=JSON.parse(document.getElementById('sections-data').textContent);let state={},pageIndex=0,pages=[];function key(...p){return p.join('__')}
-function loadState(){try{state=JSON.parse(localStorage.getItem('gmSignOffStateV2')||'{}')}catch(e){state={}}try{const baked=JSON.parse(document.getElementById('saved-data').textContent||'{}');state={...state,...baked}}catch(e){}}
-function persist(){localStorage.setItem('gmSignOffStateV2',JSON.stringify(state));updateSummary();}
+function loadState(){try{state=JSON.parse(localStorage.getItem('gmSignOff2027')||'{}')}catch(e){state={}}try{const baked=JSON.parse(document.getElementById('saved-data').textContent||'{}');state={...state,...baked}}catch(e){}}
+function persist(){localStorage.setItem('gmSignOff2027',JSON.stringify(state));updateSummary();}
 function val(k,v){if(state[k]!==v) clearSignOffStatus();state[k]=v;persist();}
-function render(){const holder=document.getElementById('sections');holder.innerHTML='';SECTIONS.forEach((sec,idx)=>{const page=document.createElement('section');page.id=sec.id;page.className='page';let next=idx===SECTIONS.length-1?'Final scores':SECTIONS[idx+1].title;page.innerHTML=`<h2>${sec.title}</h2><div class="section-score"><div class="small">Section average</div><div id="avg_${sec.id}" class="bigscore">—</div></div><div class="subsection"><h3>${sec.subtitle||sec.title} - Show & Tell</h3><p>Complete this activity on your sign-off day with your line manager or training manager. It’s your chance to show our behaviours in action and demonstrate what great looks like.</p>${showTable(sec)}</div><div class="divider"></div><div class="subsection"><h3>${sec.subtitle||sec.title} - Q&A Time</h3><p>Score every line from 1 to 5 and add sign-off comments.</p>${qaTable(sec)}</div><div class="navrow"><button onclick="prevPage()">Back</button><button onclick="nextPage()">Next: ${next}</button></div>`;holder.appendChild(page);});bindInputs();pages=[...document.querySelectorAll('.page')];showPage(0);updateSummary();}
-function showTable(sec){return `<table><thead><tr><th>Line item</th><th>Got it √</th><th>Training Manager confirmation</th></tr></thead><tbody>${sec.show.map((t,i)=>`<tr><td class="task">${t}</td><td class="checkcell"><input type="checkbox" data-key="${key(sec.id,'show',i,'got')}"></td><td class="signcell"><input type="text" data-key="${key(sec.id,'show',i,'sign')}" placeholder="Name / initials"></td></tr>`).join('')}</tbody></table>`}
-function qaTable(sec){return `<table><thead><tr><th>Line item</th><th>Score 1-5</th><th>Sign off comments</th></tr></thead><tbody>${sec.qa.map((t,i)=>`<tr><td class="task">${t}</td><td class="scorecell"><div class="score-group">${[1,2,3,4,5].map(n=>`<label>${n} <input type="radio" name="${key(sec.id,'qa',i,'score')}" value="${n}" data-key="${key(sec.id,'qa',i,'score')}"></label>`).join('')}</div></td><td><textarea data-key="${key(sec.id,'qa',i,'comment')}" placeholder="Comments"></textarea></td></tr>`).join('')}</tbody></table>`}
+function render(){
+  const holder=document.getElementById('sections');
+  holder.innerHTML='';
+  SECTIONS.forEach((sec,index)=>{
+    const page=document.createElement('section');
+    page.id=sec.id;
+    page.className='page';
+    const practical=sec.show.length ? `<div class="subsection"><h3>Show & Tell – ${sec.activity}</h3><p>${sec.brief}</p>${scoreTable(sec,'show')}</div>` : '';
+    const next=SECTIONS[index+1]?.title || 'Final scores';
+    page.innerHTML=`<h2>${sec.title}</h2><div class="section-score">Section average<div id="avg_${sec.id}" class="bigscore">—</div></div>${practical}<div class="subsection"><h3>${sec.show.length?'Q&A':sec.activity}</h3>${sec.show.length?'':'<p>'+sec.brief+'</p>'}<p>Choose the questions that help you assess understanding. Ask follow-ups where you need more detail.</p>${scoreTable(sec,'qa')}</div><div class="navrow"><button onclick="prevPage()">Back</button><button onclick="nextPage()">Next: ${next}</button></div>`;
+    holder.appendChild(page);
+  });
+  bindInputs();
+  pages=[...document.querySelectorAll('.page')];
+  showPage(0);
+  updateSummary();
+}
+function scoreTable(sec, group){return `<table><thead><tr><th>Line item</th><th>Score 1-5</th><th>Sign off comments</th></tr></thead><tbody>${sec[group].map((t,i)=>`<tr><td class="task">${t}</td><td class="scorecell"><div class="score-group">${[1,2,3,4,5].map(n=>`<label>${n} <input type="radio" name="${key(sec.id,group,i,'score')}" value="${n}" data-key="${key(sec.id,group,i,'score')}"></label>`).join('')}</div><button class="clear-score" type="button" onclick="val('${key(sec.id,group,i,'score')}','')">Clear score</button></td><td><textarea data-key="${key(sec.id,group,i,'comment')}" placeholder="Comments"></textarea></td></tr>`).join('')}</tbody></table>`}
 function bindInputs(){document.querySelectorAll('[data-key]').forEach(el=>{const k=el.dataset.key;if(el.type==='checkbox')el.checked=!!state[k];else if(el.type==='radio')el.checked=String(state[k])===el.value;else el.value=state[k]||'';el.addEventListener('input',()=>{if(el.type==='checkbox')val(k,el.checked);else if(el.type==='radio'){if(el.checked)val(k,el.value)}else val(k,el.value)});el.addEventListener('change',()=>{if(el.type==='checkbox')val(k,el.checked);else if(el.type==='radio'&&el.checked)val(k,el.value);});})}
-function avg(sec){let nums=sec.qa.map((_,i)=>Number(state[key(sec.id,'qa',i,'score')])).filter(Boolean);return nums.length?nums.reduce((a,b)=>a+b,0)/nums.length:null;}
-function updateSummary(){document.querySelectorAll('[data-key]').forEach(el=>{if(document.activeElement===el)return;const k=el.dataset.key;if(el.type==='checkbox')el.checked=!!state[k];else if(el.type==='radio')el.checked=String(state[k])===el.value;else el.value=state[k]||'';});SECTIONS.forEach(sec=>{const a=avg(sec),el=document.getElementById('avg_'+sec.id);if(el)el.textContent=a?a.toFixed(2):'—';});const s=document.getElementById('scoreSummary');if(s)s.innerHTML=SECTIONS.map(sec=>{const a=avg(sec);return `<div class="card"><h3>${sec.title}</h3><div class="bigscore">${a?a.toFixed(2):'—'}</div><div class="small">average Q&A score</div></div>`}).join('');document.getElementById('certName').textContent=state.traineeName||'Trainee Name';document.getElementById('certDate').textContent=state.date||'Date';}
+function scores(sec){
+  return ['show','qa'].flatMap(group=>sec[group].map((_,i)=>Number(state[key(sec.id,group,i,'score')]))).filter(n=>Number.isInteger(n) && n>=1 && n<=5);
+}
+function mean(values){return values.length ? values.reduce((sum,n)=>sum+n,0)/values.length : null;}
+function avg(sec){return mean(scores(sec));}
+function updateSummary(){document.querySelectorAll('[data-key]').forEach(el=>{if(document.activeElement===el)return;const k=el.dataset.key;if(el.type==='checkbox')el.checked=!!state[k];else if(el.type==='radio')el.checked=String(state[k])===el.value;else el.value=state[k]||'';});SECTIONS.forEach(sec=>{const a=avg(sec),el=document.getElementById('avg_'+sec.id);if(el)el.textContent=a?a.toFixed(2):'—';});const s=document.getElementById('scoreSummary');if(s)s.innerHTML=('<div class="card"><h3>Overall average</h3><div class="bigscore">'+(mean(SECTIONS.flatMap(scores))?.toFixed(2) ?? '—')+'</div></div>')+SECTIONS.map(sec=>{const a=avg(sec);return `<div class="card"><h3>${sec.title}</h3><div class="bigscore">${a?a.toFixed(2):'—'}</div><div class="small">${scores(sec).length} scored · out of 5</div></div>`}).join('');document.getElementById('certName').textContent=state.traineeName||'Trainee Name';document.getElementById('certDate').textContent=state.date||'Date';}
 function showPage(i){pageIndex=Math.max(0,Math.min(i,pages.length-1));pages.forEach((p,n)=>p.classList.toggle('active',n===pageIndex));document.getElementById('progress').textContent=`Page ${pageIndex+1} of ${pages.length}`;scrollTo({top:0,behavior:'smooth'});}
 function nextPage(){showPage(pageIndex+1)}function prevPage(){showPage(pageIndex-1)}
 function download(filename,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/html'}));a.download=filename;a.click();URL.revokeObjectURL(a.href);}
@@ -39,6 +170,7 @@ function clearSignOffStatus(){
   clearTimeout(signOffConfirmationTimer);
   const status=document.getElementById('signOffStatus');
   status.textContent='';
+  document.querySelector('iframe[name="signOffResponse"]').hidden=true;
   status.removeAttribute('data-error');
   const button=document.getElementById('submitSignOffButton');
   button.disabled=false;
@@ -61,16 +193,7 @@ function submitSignOff(){
   }
 
   const sectionScores={};
-  const incomplete=[];
-  SECTIONS.forEach(sec=>{
-    const score=avg(sec);
-    if(score===null) incomplete.push(sec.title);
-    else sectionScores[sec.id]=score.toFixed(2);
-  });
-  if(incomplete.length){
-    alert('Please complete the scored questions in: '+incomplete.join(', '));
-    return;
-  }
+  SECTIONS.forEach(sec=>{sectionScores[sec.id]=avg(sec)?.toFixed(2) ?? '';});
 
   const params=new URLSearchParams({
     'entry.1182689360':state.traineeName,
@@ -92,6 +215,7 @@ function submitSignOff(){
   form.target='signOffResponse';
   form.hidden=true;
   for(const [name,value] of params){
+    if(value==='') continue;
     const field=document.createElement('input');
     field.type='hidden';
     field.name=name;
@@ -105,10 +229,10 @@ function submitSignOff(){
   status.textContent='Sending sign-off…';
   try {
     form.submit();
-    signOffConfirmationTimer=setTimeout(()=>{
-      button.textContent='✓ Sent';
-      status.textContent='✓ Sign-off sent to Google Forms. You can now save or print your copy.';
-    },350);
+    document.querySelector('iframe[name="signOffResponse"]').hidden=false;
+    button.textContent='Submit again';
+    button.disabled=false;
+    status.textContent='Check the Google Forms response below for confirmation before submitting again.';
   } catch {
     clearSignOffStatus();
     status.setAttribute('data-error','');
@@ -117,7 +241,7 @@ function submitSignOff(){
     form.remove();
   }
 }
-function resetAll(){if(confirm('Clear all saved answers from this browser?')){clearSignOffStatus();state={};localStorage.removeItem('gmSignOffStateV2');render();}}
+function resetAll(){if(confirm('Clear all saved answers from this browser?')){clearSignOffStatus();state={};localStorage.removeItem('gmSignOff2027');render();}}
 loadState();render();clearSignOffStatus();
 </script>
 <script>

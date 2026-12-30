@@ -222,7 +222,7 @@ async function submitSignOff(){
     });
     if(revision!==submissionRevision) return;
     button.textContent='Sign-off sent';
-    status.textContent='Sign-off sent. Make sure to save a PDF copy to your laptop.';
+    status.textContent='Sign-off sent. Make sure to save a PDF copy to your laptop or phone.';
   } catch {
     if(revision!==submissionRevision) return;
     clearSignOffStatus();
